@@ -1,4 +1,4 @@
-# fieldmask
+# fieldmasker
 
 > Mask sensitive fields from any object before logging, analytics, or API responses.  
 > Zero dependencies. Works anywhere Node.js runs.
@@ -12,7 +12,7 @@ const user = {
   card: "4111111111111234"
 };
 
-fieldmask(user).auto().value();
+fieldmasker(user).auto().value();
 // {
 //   name: "John",
 //   email: "john@example.com",
@@ -24,7 +24,7 @@ fieldmask(user).auto().value();
 
 ---
 
-## Why fieldmask?
+## Why fieldmasker?
 
 You've done this. Every developer has:
 
@@ -39,14 +39,14 @@ logger.info({ user, token, session });
 analytics.track("checkout", orderPayload);
 ```
 
-`fieldmask` is the one line you add before any of those calls.
+`fieldmasker` is the one line you add before any of those calls.
 
 ---
 
 ## Install
 
 ```bash
-npm install fieldmask
+npm install fieldmasker
 ```
 
 ---
@@ -58,48 +58,48 @@ npm install fieldmask
 Masks 50+ common sensitive field names automatically — passwords, tokens, API keys, SSNs, card numbers, bank accounts, and more.
 
 ```js
-const fieldmask = require('fieldmask');
+const fieldmasker = require('fieldmasker');
 
-const result = fieldmask(obj).auto().value();
+const result = fieldmasker(obj).auto().value();
 ```
 
 ### Mask specific fields only
 
 ```js
-fieldmask(obj).only(['email', 'phone']).value();
+fieldmasker(obj).only(['email', 'phone']).value();
 ```
 
 ### Add your own sensitive keys
 
 ```js
-fieldmask(obj).auto().add(['internalCode', 'employeeId']).value();
+fieldmasker(obj).auto().add(['internalCode', 'employeeId']).value();
 ```
 
 ### Skip a key even if it looks sensitive
 
 ```js
 // "token_count" looks sensitive but isn't
-fieldmask(obj).auto().skip(['token_count']).value();
+fieldmasker(obj).auto().skip(['token_count']).value();
 ```
 
 ### Custom mask string
 
 ```js
-fieldmask(obj).auto().mask('[REDACTED]').value();
+fieldmasker(obj).auto().mask('[REDACTED]').value();
 // { password: "[REDACTED]" }
 ```
 
 ### Show last N characters (great for card numbers, tokens)
 
 ```js
-fieldmask(obj).auto().showLast(4).value();
+fieldmasker(obj).auto().showLast(4).value();
 // { card: "****1234", token: "****xyz9" }
 ```
 
 ### Works on nested objects and arrays
 
 ```js
-fieldmask({
+fieldmasker({
   user: {
     profile: { name: "Alice" },
     auth:    { password: "secret", token: "abc" }
@@ -117,14 +117,14 @@ fieldmask({
 
 ```js
 // Quickest way to use it
-fieldmask.auto(obj);
-fieldmask.only(obj, ['email', 'ssn']);
+fieldmasker.auto(obj);
+fieldmasker.only(obj, ['email', 'ssn']);
 ```
 
 ### Return masked JSON string
 
 ```js
-fieldmask(obj).auto().toJSON();
+fieldmasker(obj).auto().toJSON();
 // → '{"name":"John","password":"****"}'
 ```
 
@@ -142,9 +142,9 @@ fieldmask(obj).auto().toJSON();
 | `.showLast(n)` | Show last N characters of masked value |
 | `.value()` | Execute and return the masked object |
 | `.toJSON()` | Execute and return masked JSON string |
-| `fieldmask.auto(obj)` | Static shorthand for `.auto().value()` |
-| `fieldmask.only(obj, keys)` | Static shorthand for `.only(keys).value()` |
-| `fieldmask.defaults` | Array of all built-in sensitive key names |
+| `fieldmasker.auto(obj)` | Static shorthand for `.auto().value()` |
+| `fieldmasker.only(obj, keys)` | Static shorthand for `.only(keys).value()` |
+| `fieldmasker.defaults` | Array of all built-in sensitive key names |
 
 ---
 
@@ -152,7 +152,7 @@ fieldmask(obj).auto().toJSON();
 
 `password`, `passwd`, `token`, `accessToken`, `refreshToken`, `apiKey`, `api_key`, `secret`, `authorization`, `ssn`, `card`, `cardNumber`, `cvv`, `pin`, `privateKey`, `certificate`, `otp`, `sessionId`, `cookie`, `dob`, `bankAccount`, `salary`, `passport`, `license` — and more.
 
-See `fieldmask.defaults` for the full list.
+See `fieldmasker.defaults` for the full list.
 
 ---
 
@@ -165,7 +165,7 @@ app.use((req, res, next) => {
   logger.info({
     method: req.method,
     path: req.path,
-    body: fieldmask.auto(req.body)  // ← never log raw body again
+    body: fieldmasker.auto(req.body)  // ← never log raw body again
   });
   next();
 });
@@ -175,14 +175,14 @@ app.use((req, res, next) => {
 
 ```js
 Sentry.configureScope(scope => {
-  scope.setUser(fieldmask.auto(user));
+  scope.setUser(fieldmasker.auto(user));
 });
 ```
 
 ### Safe analytics
 
 ```js
-analytics.track('checkout_completed', fieldmask(payload)
+analytics.track('checkout_completed', fieldmasker(payload)
   .auto()
   .add(['internalOrderId'])
   .value()
@@ -192,7 +192,7 @@ analytics.track('checkout_completed', fieldmask(payload)
 ### Safe API response scrubbing
 
 ```js
-res.json(fieldmask(dbRecord).auto().value());
+res.json(fieldmasker(dbRecord).auto().value());
 ```
 
 ---
@@ -202,9 +202,9 @@ res.json(fieldmask(dbRecord).auto().value());
 Full type definitions included.
 
 ```ts
-import fieldmask from 'fieldmask';
+import fieldmasker from 'fieldmasker';
 
-const safe = fieldmask(user).auto().value();
+const safe = fieldmasker(user).auto().value();
 ```
 
 ---

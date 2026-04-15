@@ -1,5 +1,5 @@
 {
-  "name": "@yash_arukuti/fieldmask",
+  "name": "fieldmasker",
   "version": "1.0.0",
   "description": "Mask sensitive fields (passwords, tokens, cards, SSNs) from any object before logging or sending to analytics. Zero dependencies.",
   "main": "src/index.js",
@@ -8,9 +8,21 @@
     "test": "node test/index.test.js"
   },
   "keywords": [
-    "mask", "redact", "sanitize", "sensitive", "password", "token",
-    "logging", "security", "privacy", "gdpr", "pii", "fieldmask",
-    "object", "data-masking", "log-safe"
+    "mask",
+    "redact",
+    "sanitize",
+    "sensitive",
+    "password",
+    "token",
+    "logging",
+    "security",
+    "privacy",
+    "gdpr",
+    "pii",
+    "fieldmasker",
+    "object",
+    "data-masking",
+    "log-safe"
   ],
   "author": "Yashwanthsai_Arukuti",
   "license": "MIT",
