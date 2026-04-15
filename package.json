@@ -1,6 +1,6 @@
 {
   "name": "fieldmasker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Mask sensitive fields (passwords, tokens, cards, SSNs) from any object before logging or sending to analytics. Zero dependencies.",
   "main": "src/index.js",
   "types": "src/index.d.ts",
